@@ -4,6 +4,7 @@
 
 ```
 lslcheck [options] PATH...        files, or directories scanned for *.lsl
+lslcheck --doc NAME...            reference of functions, events, constants (exact name or prefix)
   --strict          warnings fail too
   --json            JSON report on stdout instead of text
   -q, --quiet       only the summary line
@@ -34,6 +35,18 @@ An **error** (`E1xxxx`) means the script will not compile in Second Life. A **wa
 ## The `-s` check (warning 20024)
 
 LSL evaluates both operands of `&&` and `||` unconditionally, right operand first. `lslcheck` passes `-s` by default, which reports an operand that acts or can fail: a call to one of your own functions, a call to a builtin that acts (`llSay`, `llListen`, `llGetNotecardLine`...), an assignment, `++`/`--`, a division or a modulo by a non-literal. Pure reads and computations (`llGetOwner`, `llList2*`, `llAbs`...) are not reported. Write nested `if` statements instead of relying on short-circuit.
+
+A second rule under the same flag (warning 20025) reports a variable written in one function argument, list element or vector component and used in another: Linden Lab does not document the order those are evaluated in, so `f(i++, i)` or `[i, i += 1]` gives a compiler-dependent result. Move the write out of the expression.
+
+## The offline reference: `lslcheck --doc`
+
+```
+lslcheck --doc llListen            # signature, what it does, each parameter, delay, energy, wiki page
+lslcheck --doc listen CHANGED_     # an event, and every constant starting with CHANGED_
+lslcheck --json --doc llSleep      # the same as data
+```
+
+The entries come from Linden Lab's `lsl_definitions.yaml` (the file `builtins.txt` is generated from), refreshed by the same daily workflow, so they are as current as the linter's builtins. An assistant should never guess a signature, a constant or a forced delay: this command answers offline in a few milliseconds.
 
 ## Mono and LSO
 

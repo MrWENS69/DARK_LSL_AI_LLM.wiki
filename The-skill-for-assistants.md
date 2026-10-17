@@ -22,6 +22,7 @@
 
 1. Start from the closest template; keep the header comment short.
 2. `lslcheck --strict script.lsl`: zero errors, every warning read and either fixed or explained in one sentence.
+   `lslcheck --doc llName` gives the signature, the parameters and the forced delay of any builtin: never guess them.
 3. Write `tests/test_<script>.py` with `lsltest`: one test per behaviour the human asked for, driven through the simulator (touch, chat, dialog replies, clock, HTTP). A failing test is a bug in the script until proven otherwise.
 4. Repeat until `0 error(s), 0 warning(s)` and the tests are green.
 5. Deliver the script with those two lines and the in-world test plan. Never claim a script works in-world: the simulator is a model, the grid is the truth.
