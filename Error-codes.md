@@ -14,6 +14,7 @@ It is regenerated with `python gen_error_codes.py` whenever a diagnostic is adde
 ## Codes specific to this fork
 
 - **E20024** (`-s`, on by default in `lslcheck`): side effects in a `&&` / `||` operand. LSL evaluates both operands, right one first, so a call that acts, an assignment, `++`/`--` or a division by a non-literal inside the condition runs whatever the other operand is. Rewrite with nested `if` statements. See [[Using lslcheck]].
+- **E20025** (`-s` too): a variable written in one function argument, list element, vector or rotation component and used in another. Linden Lab does not document the order those are evaluated in. Move the write out of the expression.
 
 ## Reading a diagnostic
 
