@@ -9,7 +9,7 @@ Fixes and checks that help everybody are welcome as pull requests to `master`. T
 | `lslmini.l`, `lslmini.y` | Lexer and grammar (flex, bison). |
 | `lslmini.cc`, `final_walk.cc`, `types.cc`, `values.cc`, `operators.cc` | Symbol resolution, the final checks (most diagnostics), type rules, constant folding. |
 | `logger.hh`, `logger.cc` | Error and warning codes and messages. |
-| `builtins.txt`, `builtins_txt.cc`, `builtins_version.txt` | Functions, events and constants, generated from lsl-definitions by `update_builtins.py`. Never edited by hand. |
+| `builtins.txt`, `builtins_txt.cc`, `builtins_version.txt`, `lsltest/data/lsl_doc.json` | Functions, events and constants, and the `--doc` reference, generated from lsl-definitions by `update_builtins.py`. Never edited by hand. When the reference cannot be built, the builtins are refreshed all the same (exit 3) and the daily pull request says `(lsl_doc.json kept)`. |
 | `lslcheck.py` | The front end. |
 | `lsltest/` | The interpreter, the fake simulator and the test helpers. |
 | `scripts/`, `test.sh` | The corpus and its runner. |
