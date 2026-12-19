@@ -10,7 +10,7 @@ Three ways, from the lightest to the heaviest. The first one is enough for almos
 uvx --from git+https://github.com/MrWENS69/DARK_LSL_AI_LLM lslcheck script.lsl
 ```
 
-`lslcheck` looks for an `lslint` binary next to it or on `PATH`. When there is none, it downloads the binary published for your platform (Windows x64, Linux x64, macOS Intel and Apple Silicon) from the latest [release](https://github.com/MrWENS69/DARK_LSL_AI_LLM/releases), verifies its SHA-256 against the release's `SHA256SUMS.txt` and caches it (`%LOCALAPPDATA%\lslcheck\<tag>\` on Windows, `~/.cache/lslcheck/<tag>/` elsewhere). No Visual C++ runtime, no Homebrew.
+`lslcheck` looks for an `lslint` binary next to it or on `PATH`. When there is none, it downloads the binary published for your platform (Windows x64, Linux x64, macOS Intel and Apple Silicon) from the latest [release](https://github.com/MrWENS69/DARK_LSL_AI_LLM/releases), verifies its SHA-256 against the release's `SHA256SUMS.txt` and caches it (`%LOCALAPPDATA%\lslcheck\<tag>\` on Windows, `~/.cache/lslcheck/<tag>/` elsewhere). At most once a day it looks for a new release and replaces the cached binary when there is one (`--no-download` or `LSLCHECK_NO_DOWNLOAD=1` turns the check off). No Visual C++ runtime, no Homebrew.
 
 To install the commands permanently:
 
@@ -31,7 +31,7 @@ Each tag `vX.Y.Z` publishes `lslint_<tag>_<platform>.zip` for the four platforms
 POSIX (Linux, macOS): `flex`, `bison` and a C++ compiler.
 
 ```sh
-make DEBUG= BUILD_VERSION_NUMBER=1.3.1
+make DEBUG= BUILD_VERSION_NUMBER=1.4.0
 sh test.sh
 ```
 
@@ -40,8 +40,8 @@ On macOS, `flex` from Homebrew lives in `/opt/homebrew/opt/flex/bin`; put it on 
 Windows: install the free [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the "Desktop development with C++" workload, unpack [winflexbison](https://github.com/lexxmark/winflexbison/releases) into `C:\flexandbison` (or set `WINFLEXBISON`), then
 
 ```bat
-build_win64.cmd 1.3.1          rem release build, lslint.exe in the repository root
-build_win64.cmd 1.3.1 debug    rem debug CRT and symbols, for debugging the linter itself
+build_win64.cmd 1.4.0          rem release build, lslint.exe in the repository root
+build_win64.cmd 1.4.0 debug    rem debug CRT and symbols, for debugging the linter itself
 ```
 
 and run the tests from Git Bash with `sh test.sh`. A debug build asserts on undefined behaviour; do not run it over a whole corpus on a desktop machine until it is known to be assertion-free.

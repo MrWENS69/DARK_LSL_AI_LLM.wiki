@@ -23,7 +23,7 @@ No compiler needed, [uv](https://docs.astral.sh/uv/) (or `pipx`) runs it:
 uvx --from git+https://github.com/MrWENS69/DARK_LSL_AI_LLM lslcheck script.lsl
 ```
 
-`lslcheck` downloads the `lslint` binary published for your platform, verifies its SHA-256 and caches it.
+`lslcheck` downloads the `lslint` binary published for your platform, verifies its SHA-256, caches it and replaces it when a new release comes out.
 
 ## Pages
 
