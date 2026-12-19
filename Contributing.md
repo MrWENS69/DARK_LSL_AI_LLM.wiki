@@ -14,7 +14,7 @@ Fixes and checks that help everybody are welcome as pull requests to `master`. T
 | `lsltest/` | The interpreter, the fake simulator and the test helpers. |
 | `scripts/`, `test.sh` | The corpus and its runner. |
 | `skills/lsl-dev/` | The skill for assistants. |
-| `.github/workflows/` | CI on three platforms plus the Python side on Python 3.8, daily builtins and reference refresh, releases on tags. |
+| `.github/workflows/` | CI on three platforms plus the Python side on Python 3.8, daily builtins and reference refresh (opens a pull request, closes the ones it supersedes), releases on tags. |
 
 ## Build and test before every commit
 
