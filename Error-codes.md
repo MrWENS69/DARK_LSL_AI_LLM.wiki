@@ -13,8 +13,11 @@ It is regenerated with `python gen_error_codes.py` whenever a diagnostic is adde
 
 ## Codes specific to this fork
 
-- **E20024** (`-s`, on by default in `lslcheck`): side effects in a `&&` / `||` operand. LSL evaluates both operands, right one first, so a call that acts, an assignment, `++`/`--` or a division by a non-literal inside the condition runs whatever the other operand is. Rewrite with nested `if` statements. See [[Using lslcheck]].
+- **E20024** (`-s`, on by default in `lslcheck`): side effects in a `&&` / `||` operand. LSL evaluates both operands, right one first, so a call that acts, an assignment, `++`/`--` or a division by a non-literal inside the condition runs whatever the other operand is. One of your own functions is reported only when it acts, writes a global, can raise a Math Error or changes state; an effect in the left operand only when it acts on the world or writes what the right operand uses. Rewrite with nested `if` statements. See [[Using lslcheck]].
 - **E20025** (`-s` too): a variable written in one function argument, list element, vector or rotation component and used in another. Linden Lab does not document the order those are evaluated in. Move the write out of the expression.
+- **E20026** (`-e`, on by default in `lslcheck`): a state opens a listen or a repeating sensor but has no `listen`, `sensor` or `no_sensor` event, and a state change releases them. Add the event to that state.
+- **E20027** (`-e` too): a timer, a one-shot sensor, a URL request or a target whose event no state has. Add the event or remove the call.
+- **E20028** (always on): `!x & MASK` and the other comparisons whose result `!` precedence makes constant. Write `!(x & MASK)`.
 
 ## Reading a diagnostic
 

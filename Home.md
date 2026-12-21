@@ -28,7 +28,7 @@ uvx --from git+https://github.com/MrWENS69/DARK_LSL_AI_LLM lslcheck script.lsl
 ## Pages
 
 - [[Installation]]: binaries, uv and pipx, building from source on the three platforms.
-- [[Using lslcheck]]: options, exit codes, JSON report, the `-s` check.
+- [[Using lslcheck]]: options, exit codes, JSON report, the `-s` and `-e` checks, the offline reference with the wiki's examples and notes.
 - [[Using lsltest]]: writing tests, what the simulator models and what it does not.
 - [[The skill for assistants]]: how an AI assistant should work with these tools.
 - [[Error codes]]: every diagnostic of the linter.

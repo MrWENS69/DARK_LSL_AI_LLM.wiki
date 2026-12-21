@@ -14,14 +14,15 @@ Fixes and checks that help everybody are welcome as pull requests to `master`. T
 | `lsltest/` | The interpreter, the fake simulator and the test helpers. |
 | `scripts/`, `test.sh` | The corpus and its runner. |
 | `skills/lsl-dev/` | The skill for assistants. |
-| `.github/workflows/` | CI on three platforms plus the Python side on Python 3.8, daily builtins and reference refresh (opens a pull request, closes the ones it supersedes), releases on tags. |
+| `import_examples.py` | Refreshes the third-party corpus (`scripts/wiki_examples/`, `scripts/avsitter/`) and `lsltest/data/lsl_examples.json` from pinned commits. Never edit those by hand. |
+| `.github/workflows/` | CI on three platforms plus the Python side on Python 3.8, daily builtins and reference refresh, weekly refresh of the third-party corpus (each opens a pull request and closes the ones it supersedes), a release as soon as a new version reaches master. |
 
 ## Build and test before every commit
 
 ```sh
 make DEBUG= BUILD_VERSION_NUMBER=dev && sh test.sh        # POSIX
 build_win64.cmd dev && sh test.sh                           # Windows (Git Bash for the tests)
-python -m unittest test_lslcheck test_lsltest
+python -m unittest test_lslcheck test_lsltest test_import_examples
 python lslcheck.py --strict skills/lsl-dev/templates
 python -m lsltest skills/lsl-dev/templates/tests
 ```
