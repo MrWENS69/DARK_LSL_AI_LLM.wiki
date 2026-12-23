@@ -17,4 +17,4 @@ Special thanks: Strife Onizuka, Howie Lament, Cory Linden, Huns Valen, Doran Zem
 
 ## License
 
-All code is public domain unless otherwise noted. LSL scripts in `scripts/` are from various sources and the property of their respective owners. The `.l` and `.y` files are based on samples provided by Linden Lab. `builtins.txt` is derived from Linden Lab's lsl-definitions (MIT license).
+The code is licensed under the Apache License, Version 2.0 (`LICENSE`), unless otherwise noted; earlier upstream code from Makopo/lslint and pclewis/lslint was released into the public domain. LSL scripts in `scripts/` are from various sources and the property of their respective owners. The `.l` and `.y` files are based on samples provided by Linden Lab. `builtins.txt`, `lsltest/data/lsl_doc.json` and the builtins compiled into `lslint` are derived from Linden Lab's lsl-definitions (MIT license); the wiki examples are CC BY-SA 3.0 / CC0 1.0 and AVsitter is MPL 2.0. `NOTICE.md` carries these notices.

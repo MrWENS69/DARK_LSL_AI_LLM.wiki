@@ -1,6 +1,6 @@
 # Support the project
 
-`lslint`, `lslcheck`, `lsltest` and the skill are free and public domain. If they save you hours, a donation keeps the daily builtins refresh, the three-platform CI and the releases running.
+`lslint`, `lslcheck`, `lsltest` and the skill are free and open source (Apache License 2.0). If they save you hours, a donation keeps the daily builtins refresh, the three-platform CI and the releases running.
 
 Donations are taken in crypto only: scan a QR code with your wallet application, or copy the address. There is no account, no form and no intermediary. The addresses on this page are the only ones; anything else that claims to collect for this project is not genuine.
 

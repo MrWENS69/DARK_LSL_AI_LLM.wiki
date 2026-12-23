@@ -15,7 +15,7 @@ Fixes and checks that help everybody are welcome as pull requests to `master`. T
 | `scripts/`, `test.sh` | The corpus and its runner. |
 | `skills/lsl-dev/` | The skill for assistants. |
 | `import_examples.py` | Refreshes the third-party corpus (`scripts/wiki_examples/`, `scripts/avsitter/`) and `lsltest/data/lsl_examples.json` from pinned commits. Never edit those by hand. |
-| `.github/workflows/` | CI on three platforms plus the Python side on Python 3.8, daily builtins and reference refresh, weekly refresh of the third-party corpus (each opens a pull request and closes the ones it supersedes), a release as soon as a new version reaches master. |
+| `.github/workflows/` | CI on three platforms plus the Python side on Python 3.8, daily builtins and reference refresh, weekly refresh of the third-party corpus (each opens a pull request as the sync GitHub App and closes the ones it supersedes; the safe ones are labelled `automerge` and `sync-automerge.yml` approves and merges them once CI is green, the others wait for a person), Dependabot updates of the pinned actions merged automatically, a release as soon as a new version reaches master, the wiki pages published on demand. |
 
 ## Build and test before every commit
 

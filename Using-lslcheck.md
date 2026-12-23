@@ -120,4 +120,4 @@ The repository's own workflow runs this on Linux, macOS and Windows for every pu
 --version   Short version info
 ```
 
-Flags accept a trailing `-` to disable them (`-m-`). The builtins (functions, events, constants) come from Linden Lab's [lsl-definitions](https://github.com/secondlife/lsl-definitions), refreshed daily by a workflow that opens a pull request when something changed and closes the older ones it supersedes.
+Flags accept a trailing `-` to disable them (`-m-`). The builtins (functions, events, constants) come from Linden Lab's [lsl-definitions](https://github.com/secondlife/lsl-definitions), refreshed daily by a workflow that opens a pull request when something changed, closes the older ones it supersedes, and has it merged automatically once CI is green when the sync is safe.

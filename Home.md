@@ -2,7 +2,7 @@
 
 One project, three names: the repository is **DARK_LSL_AI_LLM**, the checker it builds is `lslint`, and the command most people type is `lslcheck`. It lints Second Life LSL scripts offline, in a fraction of a second, on Windows, macOS and Linux, and it ships everything an AI coding assistant needs to write, check and test LSL: a linter with machine-readable output, a test runner that executes scripts outside Second Life, verified language facts, templates and a ready-made skill.
 
-LLM-oriented development by **Wens Darkheart / Dark Creations**, on top of [Makopo/lslint](https://github.com/Makopo/lslint). Code is public domain like upstream.
+LLM-oriented development by **Wens Darkheart / Dark Creations**, on top of [Makopo/lslint](https://github.com/Makopo/lslint). Code is licensed under the Apache License 2.0; the upstream code was released into the public domain.
 
 ## The idea
 
